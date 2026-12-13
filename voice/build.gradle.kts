@@ -1,0 +1,77 @@
+plugins {
+    id("com.android.library")
+    id("org.jetbrains.kotlin.plugin.serialization")
+    `maven-publish`
+}
+
+group = "com.koreaaitel"
+version = "0.1.0"
+
+android {
+    namespace = "com.koreaaitel.voice"
+    compileSdk = 37
+    defaultConfig {
+        minSdk = 26
+        consumerProguardFiles("consumer-rules.pro")
+    }
+    publishing {
+        singleVariant("release") { withSourcesJar() }
+    }
+}
+
+dependencies {
+    api("io.github.webrtc-sdk:android:150.7871.09") {
+        version { strictly("150.7871.09") }
+    }
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
+    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+    implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
+}
+
+val repositoryDir = layout.buildDirectory.dir("repository")
+val repositoryUrl = "https://github.com/koreaaitel/sdk-android"
+
+publishing {
+    publications {
+        register<MavenPublication>("release") {
+            artifactId = "voice"
+            afterEvaluate { from(components["release"]) }
+            pom {
+                name.set("KoreaAITel Voice Android SDK")
+                description.set("SIP over WebSocket and WebRTC audio for Android")
+                url.set(repositoryUrl)
+                licenses {
+                    license {
+                        name.set("MIT License")
+                        url.set("$repositoryUrl/blob/v${project.version}/LICENSE")
+                    }
+                }
+                scm {
+                    url.set(repositoryUrl)
+                    connection.set("scm:git:$repositoryUrl.git")
+                    tag.set("v${project.version}")
+                }
+            }
+        }
+    }
+    repositories {
+        maven {
+            name = "bundle"
+            url = repositoryDir.get().asFile.toURI()
+        }
+    }
+}
+
+tasks.register<Zip>("bundleMaven") {
+    group = "distribution"
+    description = "Build a local Maven repository ZIP for a GitHub release."
+    dependsOn("publishReleasePublicationToBundleRepository")
+    archiveFileName.set("KoreaAITelVoice-android-maven-${project.version}.zip")
+    destinationDirectory.set(rootProject.layout.buildDirectory.dir("distributions"))
+    into("koreaaitel-maven") {
+        from(repositoryDir) { include("com/koreaaitel/voice/${project.version}/**") }
+        from(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md"))
+    }
+}
