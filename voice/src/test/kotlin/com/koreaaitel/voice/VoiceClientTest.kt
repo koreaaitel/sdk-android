@@ -52,8 +52,8 @@ class VoiceClientTest {
         val state = async { client.register(push) }
 
         val first = t.next { it.method == "REGISTER" }
-        assertEquals("sip:account.sip.example.invalid", first.requestUri)
-        assertEquals("<sip:mrd_abc123@account.sip.example.invalid>", first.headers.first("To"))
+        assertEquals("sip:account.sip.koreaaitel.com", first.requestUri)
+        assertEquals("<sip:mrd_abc123@account.sip.koreaaitel.com>", first.headers.first("To"))
         val contact = SIPNameAddr.parse(first.headers.first("Contact")!!)!!
         val uri = SIPURI.parse(contact.uri)!!
         assertTrue("RFC 7118: WS 단말 Contact 는 .invalid", uri.host.endsWith(".invalid"))
@@ -69,7 +69,7 @@ class VoiceClientTest {
         t.deliver(
             reply(
                 first, 401, "Unauthorized", toTag = null,
-                extra = listOf("WWW-Authenticate" to "Digest realm=\"account.sip.example.invalid\", nonce=\"n1\", qop=\"auth\""),
+                extra = listOf("WWW-Authenticate" to "Digest realm=\"account.sip.koreaaitel.com\", nonce=\"n1\", qop=\"auth\""),
             ),
         )
         val second = t.next { it.method == "REGISTER" }
@@ -78,7 +78,7 @@ class VoiceClientTest {
         assertNotEquals(first.topViaBranch, second.topViaBranch)
         val auth = second.headers.first("Authorization")!!
         assertTrue(auth.contains("username=\"mrd_abc123\""))
-        assertTrue(auth.contains("uri=\"sip:account.sip.example.invalid\""))
+        assertTrue(auth.contains("uri=\"sip:account.sip.koreaaitel.com\""))
 
         t.deliver(
             reply(
@@ -100,7 +100,7 @@ class VoiceClientTest {
         val state = async { runCatching { client.register(null) } }
         repeat(2) {
             val r = t.next { it.method == "REGISTER" }
-            t.deliver(reply(r, 401, "Unauthorized", toTag = null, extra = listOf("WWW-Authenticate" to "Digest realm=\"account.sip.example.invalid\", nonce=\"same\"")))
+            t.deliver(reply(r, 401, "Unauthorized", toTag = null, extra = listOf("WWW-Authenticate" to "Digest realm=\"account.sip.koreaaitel.com\", nonce=\"same\"")))
         }
         val result = state.await()
         assertEquals("401 이 반복되면 실패해야 한다", VoiceError.AuthenticationFailed, result.exceptionOrNull())
@@ -426,14 +426,14 @@ class VoiceClientTest {
         val call = client.connect("01000000002", "07000000001")
 
         val inv1 = t.next { it.method == "INVITE" }
-        assertEquals("sip:01000000002@account.sip.example.invalid", inv1.requestUri)
-        assertTrue("From user = 발신번호", inv1.headers.first("From")!!.startsWith("<sip:07000000001@account.sip.example.invalid>"))
+        assertEquals("sip:01000000002@account.sip.koreaaitel.com", inv1.requestUri)
+        assertTrue("From user = 발신번호", inv1.headers.first("From")!!.startsWith("<sip:07000000001@account.sip.koreaaitel.com>"))
         assertEquals("v=0\r\no=- 1 1 IN IP4 0.0.0.0\r\ns=offer\r\n", inv1.body)
 
         t.deliver(
             reply(
                 inv1, 407, "Proxy Authentication Required",
-                extra = listOf("Proxy-Authenticate" to "Digest realm=\"account.sip.example.invalid\", nonce=\"n2\""),
+                extra = listOf("Proxy-Authenticate" to "Digest realm=\"account.sip.koreaaitel.com\", nonce=\"n2\""),
             ),
         )
         val ack407 = t.next { it.method == "ACK" }

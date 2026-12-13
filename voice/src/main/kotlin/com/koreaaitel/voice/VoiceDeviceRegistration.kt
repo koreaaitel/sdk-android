@@ -29,7 +29,7 @@ class VoiceDeviceRegistration private constructor(
     private class Push(val provider: String, val param: String)
 
     companion object {
-        const val DEFAULT_WEB_SOCKET_URL = "wss://sip.claw-ops.com:5063"
+        const val DEFAULT_WEB_SOCKET_URL = "wss://sip.koreaaitel.com:5063"
         private val json = Json { ignoreUnknownKeys = true }
         private val E164 = Regex("""\+[1-9][0-9]{1,14}""")
         private val USERNAME = Regex("[A-Za-z0-9._-]+")

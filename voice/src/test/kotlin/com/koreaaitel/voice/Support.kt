@@ -173,8 +173,8 @@ internal class RecordingDelegate : VoiceClientDelegate {
 internal val testCredential = VoiceCredential(
     username = "mrd_abc123",
     password = "secret",
-    realm = "account.sip.example.invalid",
-    webSocketUrl = "wss://sip.example.invalid:5063",
+    realm = "account.sip.koreaaitel.com",
+    webSocketUrl = "wss://sip.koreaaitel.com:5063",
 )
 
 /** 대리자 호출을 SDK 스레드에서 바로 한다(시험이 순서를 그대로 본다). */
@@ -230,8 +230,8 @@ internal fun edgeInvite(callId: String, from: String = "01000000002", branch: St
     h.add("Via", "SIP/2.0/UDP 192.0.2.5:5080;branch=z9hG4bKast1")
     h.add("Record-Route", "<sip:192.0.2.3:45063;transport=ws;r2=on;lr>")
     h.add("Record-Route", "<sip:192.0.2.3;r2=on;lr>")
-    h.add("From", "<sip:$from@account.sip.example.invalid>;tag=ast-from")
-    h.add("To", "<sip:mrd_abc123@account.sip.example.invalid>")
+    h.add("From", "<sip:$from@account.sip.koreaaitel.com>;tag=ast-from")
+    h.add("To", "<sip:mrd_abc123@account.sip.koreaaitel.com>")
     h.add("Call-ID", callId)
     h.add("CSeq", "102 INVITE")
     h.add("Contact", "<sip:asterisk@192.0.2.5:5080>")

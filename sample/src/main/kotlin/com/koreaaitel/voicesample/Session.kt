@@ -7,6 +7,18 @@ import com.koreaaitel.voice.VoiceCallEndReason
 import java.time.Instant
 import java.util.UUID
 
+private val accountRealm = Regex(
+    """^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.sip\.koreaaitel\.com$""",
+    RegexOption.IGNORE_CASE,
+)
+
+/** Public-service policy for both file import and cold-start restoration. */
+internal fun parseDevice(json: String): VoiceDeviceRegistration {
+    val device = VoiceDeviceRegistration.fromJson(json)
+    require(accountRealm.matches(device.credential.realm)) { "Unexpected account realm" }
+    return device
+}
+
 internal fun VoiceDeviceRegistration.checkedBinding(token: String, projectId: String?): VoicePushBinding {
     val binding = pushBinding(token)
     require(binding.param == projectId) { "Firebase project mismatch" }

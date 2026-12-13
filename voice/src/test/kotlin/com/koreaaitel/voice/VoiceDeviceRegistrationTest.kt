@@ -24,6 +24,10 @@ class VoiceDeviceRegistrationTest {
         }
     """.trimIndent()
 
+    private val issued = response
+        .replace(endpoint, "wss://sip.koreaaitel.com:5063")
+        .replace("example.invalid", "account.sip.koreaaitel.com")
+
     @Test
     fun buildsCredentialAndFcmBinding() {
         val ice = listOf(VoiceIceServer(listOf("stun:stun.example.invalid")))
@@ -68,10 +72,41 @@ class VoiceDeviceRegistrationTest {
         }
     }
 
+    @Test fun defaultEndpointAndAccountRealmAreDistinct() {
+        val result = VoiceDeviceRegistration.fromJson(issued).credential
+        assertEquals("wss://sip.koreaaitel.com:5063", result.webSocketUrl)
+        assertEquals("account.sip.koreaaitel.com", result.realm)
+        assertEquals("mrd_device@account.sip.koreaaitel.com", result.addressOfRecord)
+    }
+
     @Test fun registrationCannotSelectItsOwnHost() {
         assertThrows(IllegalArgumentException::class.java) { VoiceDeviceRegistration.fromJson(response) }
-        val official = response.replace(endpoint, VoiceDeviceRegistration.DEFAULT_WEB_SOCKET_URL)
-        assertEquals(VoiceDeviceRegistration.DEFAULT_WEB_SOCKET_URL, VoiceDeviceRegistration.fromJson(official).credential.webSocketUrl)
+        for (other in listOf(
+            "wss://sip.koreaaitel.com",
+            "wss://sip.koreaaitel.com:5064",
+            "wss://sip.koreaaitel.com:5063/",
+            "wss://sip.koreaaitel.com.example.invalid:5063",
+            "wss://account.sip.koreaaitel.com:5063",
+        )) {
+            val bad = issued.replace("wss://sip.koreaaitel.com:5063", other)
+            assertThrows(IllegalArgumentException::class.java) { VoiceDeviceRegistration.fromJson(bad) }
+        }
+        // An explicit endpoint replaces the default and does not implicitly accept a second host.
+        assertThrows(IllegalArgumentException::class.java) {
+            VoiceDeviceRegistration.fromJson(issued, expectedWebSocketUrl = endpoint)
+        }
+        assertEquals(endpoint, VoiceDeviceRegistration.fromJson(response, expectedWebSocketUrl = endpoint).credential.webSocketUrl)
+    }
+
+    @Test fun addressOfRecordMustMatchTheIssuedAccountAndUsername() {
+        for (other in listOf(
+            "mrd_device@other.sip.koreaaitel.com",
+            "another@account.sip.koreaaitel.com",
+            "mrd_device@sip.koreaaitel.com",
+        )) {
+            val bad = issued.replace("mrd_device@account.sip.koreaaitel.com", other)
+            assertThrows(IllegalArgumentException::class.java) { VoiceDeviceRegistration.fromJson(bad) }
+        }
     }
 
     @Test fun credentialsAndIceSecretsAreRedacted() {

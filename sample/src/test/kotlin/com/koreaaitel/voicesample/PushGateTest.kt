@@ -1,23 +1,48 @@
 package com.koreaaitel.voicesample
 
-import com.koreaaitel.voice.VoiceDeviceRegistration
 import java.time.Instant
 import java.util.UUID
 import org.junit.Assert.*
 import org.junit.Test
 
 class PushGateTest {
-    private val device = VoiceDeviceRegistration.fromJson("""
+    private val json = """
         {"number":"+827000000000","push":{"provider":"fcm","param":"example-project"},
-         "sip":{"aor":"test@example.invalid","username":"test","password":"dummy",
-                "realm":"example.invalid","wsUrl":"wss://example.invalid"}}
-    """.trimIndent(), expectedWebSocketUrl = "wss://example.invalid")
+         "sip":{"aor":"test@account.sip.koreaaitel.com","username":"test","password":"dummy",
+                "realm":"account.sip.koreaaitel.com","wsUrl":"wss://sip.koreaaitel.com:5063"}}
+    """.trimIndent()
+    private val device = parseDevice(json)
     private val token = "synthetic:installation_token"
     private val push = mapOf(
         "type" to "incoming_call", "line" to device.number,
         "callUuid" to UUID.randomUUID().toString(), "callerNumber" to "",
         "expiresAt" to Instant.now().plusSeconds(10).toEpochMilli().toString(),
     )
+
+    @Test fun publicAccountHasOneValidDnsLabel() {
+        for (label in listOf("a", "Ac-123", "a".repeat(63))) {
+            val realm = "$label.SIP.KOREAAITEL.COM"
+            assertEquals(realm, parseDevice(json.replace("account.sip.koreaaitel.com", realm)).credential.realm)
+        }
+    }
+
+    @Test fun publicImportAndRestoreRejectForeignRealmsAndEndpoints() {
+        for (realm in listOf(
+            "example.invalid", "sip.koreaaitel.com", ".sip.koreaaitel.com",
+            "extra.account.sip.koreaaitel.com", "account.sip.koreaaitel.com.example.invalid",
+            "bad-.sip.koreaaitel.com", "-bad.sip.koreaaitel.com", "a".repeat(64) + ".sip.koreaaitel.com",
+        )) {
+            assertThrows(IllegalArgumentException::class.java) {
+                parseDevice(json.replace("account.sip.koreaaitel.com", realm))
+            }
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            parseDevice(json.replace("wss://sip.koreaaitel.com:5063", "wss://other.example.invalid:5063"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            parseDevice(json.replace("test@account.", "test@different."))
+        }
+    }
 
     @Test fun restoredBindingRequiresMatchingProjectAndValidToken() {
         assertEquals(token, device.checkedBinding(token, "example-project").token)

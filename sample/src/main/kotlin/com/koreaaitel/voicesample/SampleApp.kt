@@ -68,7 +68,7 @@ class SampleApp : Application(), VoiceClientDelegate {
         super.onCreate()
         evidence("프로세스 시작")
         runCatching {
-            device = storage.read("device")?.let { VoiceDeviceRegistration.fromJson(it) }
+            device = storage.read("device")?.let(::parseDevice)
             if (imported) status = "기기 자격 저장됨"
             if (BuildConfig.FCM_CONFIGURED && imported && storage.enabled) {
                 val firebase = checkNotNull(FirebaseApp.initializeApp(this))
@@ -91,7 +91,7 @@ class SampleApp : Application(), VoiceClientDelegate {
                     require(uri.scheme == "content")
                     checkNotNull(contentResolver.openInputStream(uri)).use(::readDevice)
                 }
-                val validated = VoiceDeviceRegistration.fromJson(json)
+                val validated = parseDevice(json)
                 storage.import(json)
                 device = validated
                 status = "기기 자격 저장됨"

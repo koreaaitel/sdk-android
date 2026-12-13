@@ -13,6 +13,6 @@ android {
 }
 
 dependencies {
-    implementation("com.koreaaitel:voice:0.1.0")
+    implementation("com.koreaaitel:voice:0.1.1")
     testImplementation("junit:junit:4.13.2")
 }

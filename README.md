@@ -1,6 +1,6 @@
 # KoreaAITel Voice Android SDK
 
-**v0.1.0 프리뷰** · Android 8.0(API 26) 이상 · Kotlin
+**v0.1.1 프리뷰** · Android 8.0(API 26) 이상 · Kotlin
 
 한국AI통신 070 번호의 전화를 Android 앱에서 받기 위한 SDK입니다. SDK가 SIP 등록과 WebRTC 오디오를 처리합니다. 앱은 Firebase 메시지를 전달하고 Core-Telecom과 통화 알림으로 받기·거절·종료를 연결합니다.
 
@@ -10,7 +10,7 @@
 
 ## 앱에 설치
 
-1. [v0.1.0 릴리스](https://github.com/koreaaitel/sdk-android/releases/tag/v0.1.0)의 `KoreaAITelVoice-android-maven-0.1.0.zip`을 앱 프로젝트의 `vendor/`에 풉니다. `vendor/koreaaitel-maven/com/koreaaitel/voice/0.1.0/`에 AAR와 메타데이터가 있어야 합니다.
+1. [v0.1.1 릴리스](https://github.com/koreaaitel/sdk-android/releases/tag/v0.1.1)의 `KoreaAITelVoice-android-maven-0.1.1.zip`을 앱 프로젝트의 `vendor/`에 풉니다. `vendor/koreaaitel-maven/com/koreaaitel/voice/0.1.1/`에 AAR와 메타데이터가 있어야 합니다.
 2. 앱의 `settings.gradle.kts`에서 기존 저장소 설정에 이 로컬 Maven 저장소를 추가합니다. Google과 Maven Central은 SDK의 의존성을 내려받는 데 사용합니다.
 
 ```kotlin
@@ -30,7 +30,7 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.koreaaitel:voice:0.1.0")
+    implementation("com.koreaaitel:voice:0.1.1")
 }
 ```
 
@@ -70,7 +70,8 @@ class IncomingLine(
 }
 ```
 
-- `fromJson`은 발급 응답의 `sip.wsUrl`이 `wss://sip.claw-ops.com:5063`과 일치할 때만 기본 설정으로 연결을 허용합니다. 전용 환경은 앱에서 사전에 확인한 고정 주소를 `expectedWebSocketUrl`로 지정합니다. 이 값은 수신한 JSON에서 복사하지 마세요.
+- `fromJson`은 발급 응답의 `sip.wsUrl`이 `wss://sip.koreaaitel.com:5063`과 일치할 때만 기본 설정으로 연결을 허용합니다. 전용 환경은 앱에서 사전에 확인한 고정 주소를 `expectedWebSocketUrl`로 지정합니다. 이 값은 수신한 JSON에서 복사하지 마세요.
+- 서버가 발급한 계정별 `sip.realm`은 `<account>.sip.koreaaitel.com` 형식이며 `sip.aor`은 `<username>@<realm>`과 일치해야 합니다. 이 값을 WSS 호스트로 바꾸지 마세요.
 - Firebase 프로젝트와 발급 응답의 `push.param`을 대조하세요. `register()`가 예외를 던지거나 `pushSupported`가 거짓이면 수신 가능으로 표시하지 마세요. 이 설치 자격은 앱을 열어 두더라도 푸시 승인이 필요합니다.
 - FCM 데이터 메시지에서 `callUuid`로 중복을 제거하고, 프로세스가 다시 시작된 경우 저장한 기기 자격과 토큰을 복구한 뒤 `receive`를 호출합니다. `invite.from`에는 `callerNumber` 또는 기존 `from` 값이 들어오며, 번호 표시 제한이면 `null`입니다.
 - 사용자 수락 시 `client.prepareAudioSession()`과 `invite.accept()`를 호출합니다. 시스템 통화 오디오 활성화·비활성화 시 `audioSessionDidActivate()`와 `audioSessionDidDeactivate()`를 연결합니다. 거절은 `invite.reject()`, 통화 종료는 `call.hangup()`입니다.
@@ -88,6 +89,6 @@ JDK 17, Android SDK Platform 37, Kotlin 2.4.21과 저장소의 Gradle 래퍼를 
 bash scripts/verify-consumer.sh
 ```
 
-`build/distributions/KoreaAITelVoice-android-maven-0.1.0.zip`에 SDK와 소스, Maven POM, Gradle 모듈 메타데이터, 체크섬과 라이선스가 생성됩니다. 검증 스크립트는 별도 임시 앱에서 이 ZIP만으로 SDK를 설치하고 컴파일과 런타임 의존성, WebRTC 네이티브 라이브러리를 확인합니다. 위 작업은 원격 저장소에 게시하지 않습니다.
+`build/distributions/KoreaAITelVoice-android-maven-0.1.1.zip`에 SDK와 소스, Maven POM, Gradle 모듈 메타데이터, 체크섬과 라이선스가 생성됩니다. 검증 스크립트는 별도 임시 앱에서 이 ZIP만으로 SDK를 설치하고 컴파일과 런타임 의존성, WebRTC 네이티브 라이브러리를 확인합니다. 위 작업은 원격 저장소에 게시하지 않습니다.
 
 [MIT 라이선스](LICENSE) · [외부 라이브러리 고지](THIRD_PARTY_NOTICES.md)
