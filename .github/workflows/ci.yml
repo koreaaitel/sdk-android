@@ -21,3 +21,5 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.0"
       - run: ./gradlew --no-daemon :voice:testDebugUnitTest :sample:testDebugUnitTest :sample:assembleDebug :voice:bundleMaven
       - run: bash scripts/verify-consumer.sh --no-daemon
+      - run: ./gradlew --no-daemon :verify:testDebugUnitTest :verify:assembleDebugAndroidTest :verify-sample:assembleDebug
+      - run: bash scripts/verify-android-consumer.sh --no-daemon

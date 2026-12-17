@@ -1,5 +1,7 @@
 # KoreaAITel Voice Android SDK
 
+번호 인증과 기기 등록은 별도 모듈인 [KoreaAITel Verify 개발 프리뷰](verify/README.md)를 참고하세요.
+
 **v0.1.1 프리뷰** · Android 8.0(API 26) 이상 · Kotlin
 
 한국AI통신 070 번호의 전화를 Android 앱에서 받기 위한 SDK입니다. SDK가 SIP 등록과 WebRTC 오디오를 처리합니다. 앱은 Firebase 메시지를 전달하고 Core-Telecom과 통화 알림으로 받기·거절·종료를 연결합니다.

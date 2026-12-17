@@ -15,3 +15,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "KoreaAITelVoice"
 include(":voice", ":sample")
+include(":verify", ":verify-sample")
