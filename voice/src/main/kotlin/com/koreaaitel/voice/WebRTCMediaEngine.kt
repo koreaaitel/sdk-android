@@ -229,6 +229,8 @@ internal class WebRTCMediaSession(
     // 도우미
 
     private suspend fun describe(start: (SdpObserver) -> Unit): SessionDescription = suspendCancellableCoroutine { c ->
+        // 정리된 PeerConnection 을 건드리면 네이티브에서 죽는다. 닫기도 같은 SDK 스레드에서 한다.
+        if (closed) return@suspendCancellableCoroutine c.failSafely(VoiceMediaException("closed"))
         start(object : SdpObserverAdapter() {
             override fun onCreateSuccess(sdp: SessionDescription?) {
                 if (sdp != null) c.resumeSafely(sdp) else c.failSafely(VoiceMediaException("no description"))
@@ -239,6 +241,8 @@ internal class WebRTCMediaSession(
     }
 
     private suspend fun apply(start: (SdpObserver) -> Unit): Unit = suspendCancellableCoroutine { c ->
+        // 정리된 PeerConnection 을 건드리면 네이티브에서 죽는다. 닫기도 같은 SDK 스레드에서 한다.
+        if (closed) return@suspendCancellableCoroutine c.failSafely(VoiceMediaException("closed"))
         start(object : SdpObserverAdapter() {
             override fun onSetSuccess() = c.resumeSafely(Unit)
             override fun onSetFailure(error: String?) = c.failSafely(VoiceMediaException(error ?: "set failed"))

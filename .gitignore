@@ -19,3 +19,4 @@
 *.key
 .env
 .env.*
+phone-sample/config.properties

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 606" width="980" height="606" role="img" aria-labelledby="t d">
+<title id="t">010 번호로 전화 거는 순서</title>
+<desc id="d">앱이 한 통화용 접속 정보를 받아 전화를 걸고, 한국AI통신이 등록한 010 번호로 상대방에게 연결한다.</desc>
+<rect width="980" height="606" rx="14" fill="#fff"/>
+<line x1="300" y1="66" x2="300" y2="582" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="580" y1="66" x2="580" y2="582" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="860" y1="66" x2="860" y2="582" stroke="#c9ced6" stroke-width="1.5"/>
+<rect x="228" y="24" width="144" height="42" rx="8" fill="#fff" stroke="#1a1f29" stroke-width="1.5"/>
+<text x="300" y="51" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="600" fill="#1a1f29" text-anchor="middle">앱</text>
+<rect x="508" y="24" width="144" height="42" rx="8" fill="#fff" stroke="#1a1f29" stroke-width="1.5"/>
+<text x="580" y="51" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="600" fill="#1a1f29" text-anchor="middle">한국AI통신</text>
+<rect x="788" y="24" width="144" height="42" rx="8" fill="#fff" stroke="#1a1f29" stroke-width="1.5"/>
+<text x="860" y="51" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="600" fill="#1a1f29" text-anchor="middle">상대방</text>
+<rect x="16" y="86" width="948" height="138" rx="10" fill="#f5f6f8"/>
+<line x1="300" y1="86" x2="300" y2="224" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="580" y1="86" x2="580" y2="224" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="860" y1="86" x2="860" y2="224" stroke="#c9ced6" stroke-width="1.5"/>
+<circle cx="42" cy="116" r="14" fill="#1f5fe0"/>
+<text x="42" y="121" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<text x="66" y="121" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="16" font-weight="700" fill="#1a1f29" text-anchor="start">통화 허가받기</text>
+<text x="66" y="144" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">사용자가 번호를 누르고</text>
+<text x="66" y="163" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">[통화]를 누릅니다</text>
+<line x1="300" y1="150" x2="571" y2="150" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="579,150 570,145 570,155" fill="#1a1f29"/>
+<rect x="336" y="128" width="208" height="17" fill="#f5f6f8"/>
+<text x="440" y="141" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">상대방 번호, deviceBindingId</text>
+<rect x="378" y="110" width="123" height="18" fill="#f5f6f8"/>
+<text x="440" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="#1f5fe0" text-anchor="middle">authorizeCall()</text>
+<line x1="580" y1="198" x2="309" y2="198" stroke="#1a1f29" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="301,198 310,193 310,203" fill="#1a1f29"/>
+<rect x="348" y="176" width="184" height="17" fill="#f5f6f8"/>
+<text x="440" y="189" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">이 통화에만 쓰는 접속 정보</text>
+<rect x="16" y="234" width="948" height="200" rx="10" fill="#f5f6f8"/>
+<line x1="300" y1="234" x2="300" y2="434" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="580" y1="234" x2="580" y2="434" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="860" y1="234" x2="860" y2="434" stroke="#c9ced6" stroke-width="1.5"/>
+<circle cx="42" cy="264" r="14" fill="#1f5fe0"/>
+<text x="42" y="269" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<text x="66" y="269" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="16" font-weight="700" fill="#1a1f29" text-anchor="start">전화 걸기</text>
+<text x="66" y="292" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">앱이 이어서 바로 호출합니다</text>
+<line x1="300" y1="298" x2="571" y2="298" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="579,298 570,293 570,303" fill="#1a1f29"/>
+<rect x="381" y="276" width="118" height="17" fill="#f5f6f8"/>
+<text x="440" y="289" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">접속 정보로 연결</text>
+<rect x="393" y="258" width="93" height="18" fill="#f5f6f8"/>
+<text x="440" y="271" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="#1f5fe0" text-anchor="middle">startCall()</text>
+<line x1="580" y1="346" x2="851" y2="346" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="859,346 850,341 850,351" fill="#1a1f29"/>
+<rect x="640" y="324" width="160" height="17" fill="#f5f6f8"/>
+<text x="720" y="337" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">등록한 010 번호로 전화</text>
+<line x1="860" y1="406" x2="309" y2="406" stroke="#1a1f29" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="301,406 310,401 310,411" fill="#1a1f29"/>
+<rect x="544" y="384" width="71" height="17" fill="#f5f6f8"/>
+<text x="580" y="397" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">전화 받음</text>
+<rect x="526" y="366" width="108" height="18" fill="#f5f6f8"/>
+<text x="580" y="379" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="#1f5fe0" text-anchor="middle">phase: Active</text>
+<rect x="16" y="444" width="948" height="138" rx="10" fill="#f5f6f8"/>
+<line x1="300" y1="444" x2="300" y2="582" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="580" y1="444" x2="580" y2="582" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="860" y1="444" x2="860" y2="582" stroke="#c9ced6" stroke-width="1.5"/>
+<circle cx="42" cy="474" r="14" fill="#1f5fe0"/>
+<text x="42" y="479" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<text x="66" y="479" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="16" font-weight="700" fill="#1a1f29" text-anchor="start">통화하고 끊기</text>
+<text x="66" y="502" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">사용자가 [종료]를 누릅니다</text>
+<rect x="300" y="478" width="560" height="28" rx="14" fill="#fff" stroke="#1a1f29" stroke-width="1.3"/>
+<text x="580" y="497" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="600" fill="#1a1f29" text-anchor="middle">음성 통화</text>
+<line x1="300" y1="554" x2="571" y2="554" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="579,554 570,549 570,559" fill="#1a1f29"/>
+<rect x="404" y="532" width="71" height="17" fill="#f5f6f8"/>
+<text x="440" y="545" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">통화 종료</text>
+<rect x="416" y="514" width="49" height="18" fill="#f5f6f8"/>
+<text x="440" y="527" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="#1f5fe0" text-anchor="middle">end()</text>
+</svg>
