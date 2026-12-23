@@ -115,6 +115,8 @@ class Call internal constructor(
 
     suspend fun hangup() = withContext(VoiceThread.dispatcher) {
         if (state is State.Ended) return@withContext
+        // 종료 신호의 응답을 기다리는 동안 마이크가 나가지 않게 음성부터 닫는다.
+        closeMedia()
         client.hangup(this@Call)
     }
 
