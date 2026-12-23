@@ -30,7 +30,7 @@ test('로그인하지 않으면 전달하지 않는다', async () => {
 test('앱과 회원은 서버가 정하고 허용한 값만 전달한다', async () => {
   const res = await fetch(base + '/v2/verification-sessions', {
     method: 'POST', headers: login,
-    body: JSON.stringify({ phoneNumber: '01000000000', policyId: 'caller_number', externalUserId: 'other', appId: 'x', extra: '1' }),
+    body: JSON.stringify({ phoneNumber: '01000000000', policyId: 'mobile_basic', externalUserId: 'other', appId: 'x', extra: '1' }),
   });
   assert.equal(res.status, 429);
   assert.equal(res.headers.get('retry-after'), '7');
@@ -54,11 +54,14 @@ test('등록 결과는 서버가 저장한 세션으로 직접 확인한다', as
   const confirm = () => fetch(base + '/me/caller-number/confirm', { method: 'POST', headers: login });
   assert.equal((await confirm()).status, 409);
   let status = 'pending';
+  let callerProfileId = null;
   answer = (method) => Response.json(
-    method === 'POST' ? { verificationSessionId: id } : { status, callerProfileId: 'CP_x' });
+    method === 'POST' ? { verificationSessionId: id } : { status, callerProfileId });
   await fetch(base + '/v2/verification-sessions', { method: 'POST', headers: login, body: '{}' });
   assert.equal((await confirm()).status, 409);
   status = 'verified';
+  assert.equal((await confirm()).status, 409, '본인 확인을 거치지 않은 인증');
+  callerProfileId = 'CP_x';
   assert.equal((await confirm()).status, 200);
   assert.ok(sent.at(-1).url.endsWith('/v2/verification-sessions/' + id));
   assert.equal(sent.at(-1).headers['X-Verify-User-Id'], 'member-1');

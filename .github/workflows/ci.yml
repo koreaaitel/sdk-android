@@ -23,3 +23,5 @@ jobs:
       - run: bash scripts/verify-consumer.sh --no-daemon
       - run: ./gradlew --no-daemon :verify:testDebugUnitTest :verify:assembleDebugAndroidTest :verify-sample:assembleDebug
       - run: bash scripts/verify-android-consumer.sh --no-daemon
+      - run: ./gradlew --no-daemon :phone-sample:assembleDebug :voice:assembleDebugAndroidTest
+      - run: node --test phone-sample/server/server.test.mjs

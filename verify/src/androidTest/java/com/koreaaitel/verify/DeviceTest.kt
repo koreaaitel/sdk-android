@@ -47,4 +47,17 @@ class DeviceTest {
         assertEquals("123456", intent.getStringExtra("sms_body"))
         assertEquals(setOf("sms_body"), intent.extras!!.keySet())
     }
+
+    @Test fun appKeyCarriesItsAttestation() {
+        val context = androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+        val keys = HardwareAppKeys(context)
+        val binding = "DB_" + "0".repeat(32)
+        val made = keys.create(binding, "kat-caller-key-v1." + "9".repeat(64))
+        assertTrue(made.certificates.size >= 3)
+        assertArrayEquals(made.key.public.encoded, keys.load(binding)!!.public.encoded)
+        assertFalse(keys.isEnrolled("DB_" + "1".repeat(32)))
+        // An emulator proves nothing. The server must refuse this chain.
+        made.certificates.fold(ByteArray(0)) { a, b -> a + b }.base64().chunked(3000)
+            .forEachIndexed { i, part -> android.util.Log.i("KatAttestation", "$i:$part") }
+    }
 }

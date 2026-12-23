@@ -1,5 +1,7 @@
 # KoreaAITel Voice Android SDK
 
+사용자의 010 번호로 전화를 거는 앱은 [010 번호로 전화 걸기](docs/caller-number-calls.md)와 [예제](phone-sample/README.md)를 참고하세요.
+
 번호 인증과 기기 등록은 별도 모듈인 [KoreaAITel Verify 개발 프리뷰](verify/README.md)를 참고하세요.
 
 **v0.1.1 프리뷰** · Android 8.0(API 26) 이상 · Kotlin

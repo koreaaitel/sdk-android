@@ -5,7 +5,7 @@ import { createServer } from 'node:http';
 import { pathToFileURL } from 'node:url';
 
 const ROUTES = [
-  ['POST', /^\/v2\/verification-sessions$/, ['phoneNumber', 'platform', 'keyFingerprint', 'idempotencyKey', 'policyId']],
+  ['POST', /^\/v2\/verification-sessions$/, ['phoneNumber', 'platform', 'keyFingerprint', 'idempotencyKey']],
   ['GET', /^\/v2\/verification-sessions\/VS_[a-f0-9]{32}$/],
   ['DELETE', /^\/v2\/verification-sessions\/VS_[a-f0-9]{32}$/],
   ['GET', /^\/v2\/device-bindings\/DB_[a-f0-9]{32}$/],
@@ -48,7 +48,8 @@ export function createSampleServer({ apiKey, appId, loginToken, userId, api = 'h
         const found = await call('GET', '/v2/verification-sessions/' + id, user);
         const result = found.ok ? await found.json() : {};
         console.log('confirm', found.status, result.status ?? '');
-        if (result.status !== 'verified') return reply(409, { code: 'not_registered' });
+        // callerProfileId 는 010 본인 확인을 마친 등록에만 있다.
+        if (result.status !== 'verified' || !result.callerProfileId) return reply(409, { code: 'not_registered' });
         members.set(user, { verificationSessionId: id, callerProfileId: result.callerProfileId });
         return reply(200, { registered: true });
       }
@@ -65,7 +66,9 @@ export function createSampleServer({ apiKey, appId, loginToken, userId, api = 'h
         let input;
         try { input = JSON.parse(raw); } catch { return reply(400, { code: 'invalid_input' }); }
         const allowed = route[2].filter((key) => typeof input?.[key] === 'string').map((key) => [key, input[key]]);
-        body = JSON.stringify({ ...Object.fromEntries(allowed), appId, externalUserId: user });
+        body = JSON.stringify({
+          ...Object.fromEntries(allowed), policyId: 'caller_number', appId, externalUserId: user,
+        });
       }
       const upstream = await call(req.method, req.url, user, body);
       const text = await upstream.text();

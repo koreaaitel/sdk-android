@@ -34,7 +34,8 @@ internal class Installation(userScope: String) {
                 val entry = store.getEntry(alias, null) as KeyStore.PrivateKeyEntry
                 KeyPair(entry.certificate.publicKey, entry.privateKey)
             } else {
-                if (!create) throw VerifyException(Reason.KEY)
+                // 새 휴대폰이나 다시 설치한 앱에는 키가 없다. 다시 등록해야 한다.
+                if (!create) throw VerifyException(Reason.REGISTRATION_INVALID)
                 val spec = KeyGenParameterSpec.Builder(alias, KeyProperties.PURPOSE_SIGN)
                     .setAlgorithmParameterSpec(ECGenParameterSpec("secp256r1"))
                     .setDigests(KeyProperties.DIGEST_SHA256)
@@ -42,6 +43,8 @@ internal class Installation(userScope: String) {
                 KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore")
                     .apply { initialize(spec) }.generateKeyPair()
             }
+        } catch (e: VerifyException) {
+            throw e
         } catch (_: Exception) {
             throw VerifyException(Reason.KEY)
         }

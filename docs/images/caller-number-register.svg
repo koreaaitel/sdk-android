@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 772" width="980" height="772" role="img" aria-labelledby="t d">
+<title id="t">010 번호 등록 순서</title>
+<desc id="d">앱이 고객사 서버를 거쳐 등록을 시작하고, 인증번호로 등록을 마친 뒤, 고객사 서버가 결과를 확인한다.</desc>
+<rect width="980" height="772" rx="14" fill="#fff"/>
+<line x1="300" y1="66" x2="300" y2="748" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="580" y1="66" x2="580" y2="748" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="860" y1="66" x2="860" y2="748" stroke="#c9ced6" stroke-width="1.5"/>
+<rect x="228" y="24" width="144" height="42" rx="8" fill="#fff" stroke="#1a1f29" stroke-width="1.5"/>
+<text x="300" y="51" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="600" fill="#1a1f29" text-anchor="middle">앱</text>
+<rect x="508" y="24" width="144" height="42" rx="8" fill="#fff" stroke="#1a1f29" stroke-width="1.5"/>
+<text x="580" y="51" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="600" fill="#1a1f29" text-anchor="middle">고객사 서버</text>
+<rect x="788" y="24" width="144" height="42" rx="8" fill="#fff" stroke="#1a1f29" stroke-width="1.5"/>
+<text x="860" y="51" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="15" font-weight="600" fill="#1a1f29" text-anchor="middle">한국AI통신</text>
+<rect x="16" y="86" width="948" height="230" rx="10" fill="#f5f6f8"/>
+<line x1="300" y1="86" x2="300" y2="316" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="580" y1="86" x2="580" y2="316" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="860" y1="86" x2="860" y2="316" stroke="#c9ced6" stroke-width="1.5"/>
+<circle cx="42" cy="116" r="14" fill="#1f5fe0"/>
+<text x="42" y="121" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="66" y="121" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="16" font-weight="700" fill="#1a1f29" text-anchor="start">등록 시작</text>
+<text x="66" y="144" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">사용자가 정보를 입력하고</text>
+<text x="66" y="163" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">[인증번호 받기]를 누릅니다</text>
+<line x1="300" y1="150" x2="571" y2="150" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="579,150 570,145 570,155" fill="#1a1f29"/>
+<rect x="354" y="128" width="171" height="17" fill="#f5f6f8"/>
+<text x="440" y="141" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">등록할 번호, 로그인 토큰</text>
+<rect x="364" y="110" width="153" height="18" fill="#f5f6f8"/>
+<text x="440" y="123" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="#1f5fe0" text-anchor="middle">beginCallerNumber()</text>
+<line x1="580" y1="198" x2="851" y2="198" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="859,198 850,193 850,203" fill="#1a1f29"/>
+<rect x="619" y="176" width="202" height="17" fill="#f5f6f8"/>
+<text x="720" y="189" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">회원 ID와 API 키를 더해 전달</text>
+<line x1="860" y1="244" x2="589" y2="244" stroke="#1a1f29" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="581,244 590,239 590,249" fill="#1a1f29"/>
+<rect x="638" y="222" width="165" height="17" fill="#f5f6f8"/>
+<text x="720" y="235" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">verificationSessionId</text>
+<line x1="580" y1="290" x2="309" y2="290" stroke="#1a1f29" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="301,290 310,285 310,295" fill="#1a1f29"/>
+<rect x="375" y="268" width="131" height="17" fill="#f5f6f8"/>
+<text x="440" y="281" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">응답을 그대로 전달</text>
+<rect x="16" y="326" width="948" height="96" rx="10" fill="#f5f6f8"/>
+<line x1="300" y1="326" x2="300" y2="422" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="580" y1="326" x2="580" y2="422" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="860" y1="326" x2="860" y2="422" stroke="#c9ced6" stroke-width="1.5"/>
+<circle cx="42" cy="356" r="14" fill="#1f5fe0"/>
+<text x="42" y="361" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="66" y="361" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="16" font-weight="700" fill="#1a1f29" text-anchor="start">인증번호 보내기</text>
+<text x="66" y="384" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">앱이 이어서 바로 호출합니다</text>
+<text x="66" y="403" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">사용자에게 문자가 갑니다</text>
+<line x1="300" y1="390" x2="851" y2="390" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="859,390 850,385 850,395" fill="#1a1f29"/>
+<rect x="458" y="368" width="245" height="17" fill="#f5f6f8"/>
+<text x="580" y="381" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">이름, 주민등록번호 앞 7자리, 통신사</text>
+<rect x="515" y="350" width="130" height="18" fill="#f5f6f8"/>
+<text x="580" y="363" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="#1f5fe0" text-anchor="middle">sendCallerCode()</text>
+<rect x="16" y="432" width="948" height="138" rx="10" fill="#f5f6f8"/>
+<line x1="300" y1="432" x2="300" y2="570" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="580" y1="432" x2="580" y2="570" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="860" y1="432" x2="860" y2="570" stroke="#c9ced6" stroke-width="1.5"/>
+<circle cx="42" cy="462" r="14" fill="#1f5fe0"/>
+<text x="42" y="467" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="66" y="467" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="16" font-weight="700" fill="#1a1f29" text-anchor="start">등록 마치기</text>
+<text x="66" y="490" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">사용자가 받은 6자리를 입력하고</text>
+<text x="66" y="509" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">[등록하기]를 누릅니다</text>
+<line x1="300" y1="496" x2="851" y2="496" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="859,496 850,491 850,501" fill="#1a1f29"/>
+<rect x="548" y="474" width="64" height="17" fill="#f5f6f8"/>
+<text x="580" y="487" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">인증번호</text>
+<rect x="493" y="456" width="175" height="18" fill="#f5f6f8"/>
+<text x="580" y="469" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="12.5" font-weight="600" fill="#1f5fe0" text-anchor="middle">completeCallerNumber()</text>
+<line x1="860" y1="544" x2="309" y2="544" stroke="#1a1f29" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="301,544 310,539 310,549" fill="#1a1f29"/>
+<rect x="519" y="522" width="121" height="17" fill="#f5f6f8"/>
+<text x="580" y="535" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">deviceBindingId</text>
+<rect x="16" y="580" width="948" height="168" rx="10" fill="#f5f6f8"/>
+<line x1="300" y1="580" x2="300" y2="748" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="580" y1="580" x2="580" y2="748" stroke="#c9ced6" stroke-width="1.5"/>
+<line x1="860" y1="580" x2="860" y2="748" stroke="#c9ced6" stroke-width="1.5"/>
+<circle cx="42" cy="610" r="14" fill="#1f5fe0"/>
+<text x="42" y="615" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<text x="66" y="615" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="16" font-weight="700" fill="#1a1f29" text-anchor="start">결과 확인</text>
+<text x="66" y="638" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">고객사 서버가</text>
+<text x="66" y="657" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#5b6472" text-anchor="start">등록 결과를 직접 확인합니다</text>
+<line x1="300" y1="630" x2="571" y2="630" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="579,630 570,625 570,635" fill="#1a1f29"/>
+<rect x="388" y="608" width="105" height="17" fill="#f5f6f8"/>
+<text x="440" y="621" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">등록 완료 알림</text>
+<line x1="580" y1="676" x2="851" y2="676" stroke="#1a1f29" stroke-width="1.5"/>
+<polygon points="859,676 850,671 850,681" fill="#1a1f29"/>
+<rect x="668" y="654" width="105" height="17" fill="#f5f6f8"/>
+<text x="720" y="667" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">등록 결과 조회</text>
+<line x1="860" y1="722" x2="589" y2="722" stroke="#1a1f29" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polygon points="581,722 590,717 590,727" fill="#1a1f29"/>
+<rect x="659" y="700" width="121" height="17" fill="#f5f6f8"/>
+<text x="720" y="713" font-family="-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Pretendard','Malgun Gothic','Noto Sans KR',sans-serif" font-size="13" font-weight="400" fill="#1a1f29" text-anchor="middle">callerProfileId</text>
+</svg>
