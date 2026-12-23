@@ -145,6 +145,8 @@ class VoiceCalls internal constructor(
         mine.ended.complete(reason)
         if (current !== mine) return
         media.audioSessionDidDeactivate()
+        // 바로 다시 걸면 엔진이 마이크를 켠다. 그 소리가 이 통화로 새지 않게 먼저 닫는다.
+        mine.call?.closeMedia()
         current = null
         mutableSpeaker.value = false
         mutableMuted.value = false

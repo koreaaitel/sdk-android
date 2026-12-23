@@ -82,6 +82,7 @@ class VoiceCallsTest {
         calls.setSpeaker(true)
         calls.isSpeakerOn.first { it }
         calls.end()
+        assertTrue("끊는 즉시 이전 통화의 마이크를 닫는다", media.inner.sessions[0].closed)
         assertEquals(VoiceCallEndReason.LocalHangup, idle())
         system.over.await()
         assertEquals(listOf("place 01099990000", "speaker true", "disconnect LocalHangup"), system.log)

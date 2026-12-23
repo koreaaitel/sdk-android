@@ -1,0 +1,6 @@
+# config.properties 로 복사해 채웁니다. 그 파일은 저장소에 올라가지 않습니다.
+APPLICATION_ID=com.example.phonesample
+# 고객사 서버의 HTTPS 주소
+BACKEND_URL=https://example.invalid
+# 예제 서버의 SAMPLE_LOGIN_TOKEN 과 같은 값. 실제 앱에서는 로그인한 사용자의 토큰을 씁니다.
+LOGIN_TOKEN=

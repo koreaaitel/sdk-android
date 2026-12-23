@@ -51,9 +51,19 @@ internal class TelecomCalls(
                 onSetInactive = { events.audio(false) },
             ) {
                 val controls = Controls(this)
-                launch { availableEndpoints.collect { controls.endpoints = it } }
-                launch { currentCallEndpoint.collect { events.speaker(it.type == CallEndpointCompat.TYPE_SPEAKER) } }
-                launch { started(controls) }
+                // 끝나지 않는 구독이 남아 있으면 addCall 이 돌아오지 않는다. 통화와 함께 끝낸다.
+                val watching = listOf(
+                    launch { availableEndpoints.collect { controls.endpoints = it } },
+                    launch { currentCallEndpoint.collect { events.speaker(it.type == CallEndpointCompat.TYPE_SPEAKER) } },
+                )
+                launch {
+                    try {
+                        started(controls)
+                    } finally {
+                        watching.forEach { it.cancel() }
+                        VoiceCallService.finish(running)
+                    }
+                }
             }
         } finally {
             VoiceCallService.finish(running)
