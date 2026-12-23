@@ -23,8 +23,10 @@ dependencies {
     api("io.github.webrtc-sdk:android:150.7871.09") {
         version { strictly("150.7871.09") }
     }
+    implementation("androidx.core:core-ktx:1.18.0")
+    implementation("androidx.core:core-telecom:1.1.0")
     implementation("com.squareup.okhttp3:okhttp:5.5.1")
-    implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
+    api("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.11.0")
     implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.12.0")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.11.0")
