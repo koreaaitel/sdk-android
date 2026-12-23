@@ -1,4 +1,6 @@
-# KoreaAITel Verify · Android 개발 프리뷰
+# KoreaAITel Verify · Android 0.2.0 프리뷰
+
+010 번호를 등록하고 전화를 거는 방법은 [010 번호로 전화 걸기](../docs/caller-number-calls.md)를 참고하세요. 아래는 문자를 보내 번호와 기기를 확인하는 기본 인증입니다.
 
 Android 8.0(API 26) 이상에서 발신 문자와 Android Keystore 설치 키의 서명을 확인합니다. 서버 활성화가 필요한 출시 전 버전입니다. 명의자 확인(CI), 현재 SIM의 번호, 같은 기기에서 문자 발송, 하드웨어 키 보관을 보장하지 않습니다. 전화 발신이나 발신번호 표시 권한을 부여하지 않습니다.
 
@@ -18,7 +20,7 @@ bash scripts/verify-android-consumer.sh
 maven { url = uri("vendor/koreaaitel-maven") }
 
 // 앱 build.gradle.kts의 dependencies
-implementation("com.koreaaitel:verify:1.0.0-preview.1")
+implementation("com.koreaaitel:verify:0.2.0")
 ```
 
 ## 앱에서 사용하기

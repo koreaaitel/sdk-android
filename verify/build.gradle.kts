@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.koreaaitel"
-version = "1.0.0-preview.1"
+version = "0.2.0"
 
 android {
     namespace = "com.koreaaitel.verify"
@@ -33,6 +33,17 @@ publishing {
         register<MavenPublication>("release") {
             artifactId = "verify"
             afterEvaluate { from(components["release"]) }
+            pom {
+                name.set("KoreaAITel Verify Android SDK")
+                description.set("Caller-number registration and per-call authorization for Android")
+                url.set("https://github.com/koreaaitel/sdk-android")
+                licenses {
+                    license {
+                        name.set("MIT License")
+                        url.set("https://github.com/koreaaitel/sdk-android/blob/v${project.version}/LICENSE")
+                    }
+                }
+            }
         }
     }
     repositories {
