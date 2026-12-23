@@ -53,12 +53,28 @@ apksigner verify --print-certs app-debug.apk
 
 ### 앱: SDK 설치
 
-한국AI통신이 전달한 `verify`와 `voice` 라이브러리를 앱에 추가합니다.
+1. [릴리스 페이지](https://github.com/koreaaitel/sdk-android/releases/tag/v0.2.0)에서 `KoreaAITel-android-maven-0.2.0.zip`을 내려받아 앱 프로젝트의 `vendor` 폴더에 풉니다.
+2. `settings.gradle.kts`에 이 폴더를 저장소로 추가합니다.
+
+```kotlin
+dependencyResolutionManagement {
+    repositories {
+        exclusiveContent {
+            forRepository { maven { url = uri("vendor/koreaaitel-maven") } }
+            filter { includeGroup("com.koreaaitel") }
+        }
+        google()
+        mavenCentral()
+    }
+}
+```
+
+3. 앱 모듈의 `build.gradle.kts`에 라이브러리를 추가합니다.
 
 ```kotlin
 dependencies {
-    implementation("com.koreaaitel:verify:<안내받은 버전>")
-    implementation("com.koreaaitel:voice:<안내받은 버전>")
+    implementation("com.koreaaitel:verify:0.2.0")
+    implementation("com.koreaaitel:voice:0.2.0")
 }
 ```
 
@@ -248,6 +264,8 @@ suspend fun onRegisterClick() {
 
 이제 이 휴대폰에서 등록한 번호로 전화를 걸 수 있습니다. 등록은 30일 동안 유효합니다.
 
+한 앱에서 한 사람은 번호 하나를 휴대폰 한 대에 등록합니다. 다른 휴대폰이나 다른 번호로 다시 등록하면 이전 등록은 해제됩니다.
+
 ## 4단계. 결과 확인
 
 ### 고객사 서버
@@ -302,7 +320,7 @@ suspend fun onCallClick() {
         startCall(access)              // 6단계
     } catch (e: VerifyException) {
         if (e.reason == Reason.REGISTRATION_INVALID) {
-            // 등록이 만료됐거나 앱을 다시 설치했습니다. 번호를 다시 등록합니다.
+            // 등록이 만료됐거나, 앱을 다시 설치했거나, 다른 휴대폰이나 번호로 다시 등록했습니다. 번호를 다시 등록합니다.
             saved.edit().remove("deviceBindingId").apply()
             showRegistration()
         } else {

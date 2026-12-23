@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.koreaaitel"
-version = "0.1.1"
+version = "0.2.0"
 
 android {
     namespace = "com.koreaaitel.voice"
@@ -74,11 +74,12 @@ publishing {
 tasks.register<Zip>("bundleMaven") {
     group = "distribution"
     description = "Build a local Maven repository ZIP for a GitHub release."
-    dependsOn("publishReleasePublicationToBundleRepository")
-    archiveFileName.set("KoreaAITelVoice-android-maven-${project.version}.zip")
+    dependsOn("publishReleasePublicationToBundleRepository", ":verify:publishReleasePublicationToBundleRepository")
+    archiveFileName.set("KoreaAITel-android-maven-${project.version}.zip")
     destinationDirectory.set(rootProject.layout.buildDirectory.dir("distributions"))
     into("koreaaitel-maven") {
         from(repositoryDir) { include("com/koreaaitel/voice/${project.version}/**") }
+        from(rootProject.file("verify/build/repository")) { include("com/koreaaitel/verify/${project.version}/**") }
         from(rootProject.file("LICENSE"), rootProject.file("THIRD_PARTY_NOTICES.md"))
     }
 }

@@ -13,7 +13,7 @@ class ConsumerTest {
                        "aor":"sample@account.sip.koreaaitel.com","wsUrl":"wss://sip.koreaaitel.com:5063"},
                 "push":{"provider":"fcm","param":"example-project"}}""",
         )
-        assertEquals("0.1.1", KoreaAITelVoice.VERSION)
+        assertEquals("0.2.0", KoreaAITelVoice.VERSION)
         assertEquals("sample@account.sip.koreaaitel.com", result.credential.addressOfRecord)
         assertEquals("wss://sip.koreaaitel.com:5063", result.credential.webSocketUrl)
         for (name in listOf("okhttp3.OkHttpClient", "kotlinx.coroutines.Job", "org.webrtc.AudioTrack")) {

@@ -1,12 +1,17 @@
-# KoreaAITel Voice Android SDK
+# KoreaAITel Android SDK
 
-사용자의 010 번호로 전화를 거는 앱은 [010 번호로 전화 걸기](docs/caller-number-calls.md)와 [예제](phone-sample/README.md)를 참고하세요.
+**v0.2.0 프리뷰** · Android 8.0(API 26) 이상 · Kotlin
 
-번호 인증과 기기 등록은 별도 모듈인 [KoreaAITel Verify 개발 프리뷰](verify/README.md)를 참고하세요.
+한국AI통신 전화를 Android 앱에 넣는 SDK입니다.
 
-**v0.1.1 프리뷰** · Android 8.0(API 26) 이상 · Kotlin
+- 사용자의 010 번호로 전화 걸기: [연동 문서](docs/caller-number-calls.md), [예제 앱](phone-sample/README.md)
+- 070 번호로 걸려 온 전화 받기: 이 문서의 아래 내용
 
-한국AI통신 070 번호의 전화를 Android 앱에서 받기 위한 SDK입니다. SDK가 SIP 등록과 WebRTC 오디오를 처리합니다. 앱은 Firebase 메시지를 전달하고 Core-Telecom과 통화 알림으로 받기·거절·종료를 연결합니다.
+`verify`는 번호 등록과 통화 허가를, `voice`는 통화를 맡습니다.
+
+## 070 전화 받기
+
+SDK가 SIP 등록과 WebRTC 오디오를 처리합니다. 앱은 Firebase 메시지를 전달하고 Core-Telecom과 통화 알림으로 받기·거절·종료를 연결합니다.
 
 - [앱 서버 연동 가이드](docs/integration.md)에서 번호와 설치별 수신 자격 발급 절차를 확인하세요.
 - [샘플 앱](sample/README.md)은 Firebase 설정 없이 모의 수신 화면을 실행할 수 있습니다.
@@ -14,7 +19,7 @@
 
 ## 앱에 설치
 
-1. [v0.1.1 릴리스](https://github.com/koreaaitel/sdk-android/releases/tag/v0.1.1)의 `KoreaAITelVoice-android-maven-0.1.1.zip`을 앱 프로젝트의 `vendor/`에 풉니다. `vendor/koreaaitel-maven/com/koreaaitel/voice/0.1.1/`에 AAR와 메타데이터가 있어야 합니다.
+1. [v0.2.0 릴리스](https://github.com/koreaaitel/sdk-android/releases/tag/v0.2.0)의 `KoreaAITel-android-maven-0.2.0.zip`을 앱 프로젝트의 `vendor/`에 풉니다. `vendor/koreaaitel-maven/com/koreaaitel/` 아래에 `voice`와 `verify`가 있어야 합니다.
 2. 앱의 `settings.gradle.kts`에서 기존 저장소 설정에 이 로컬 Maven 저장소를 추가합니다. Google과 Maven Central은 SDK의 의존성을 내려받는 데 사용합니다.
 
 ```kotlin
@@ -34,7 +39,8 @@ dependencyResolutionManagement {
 
 ```kotlin
 dependencies {
-    implementation("com.koreaaitel:voice:0.1.1")
+    implementation("com.koreaaitel:voice:0.2.0")
+    implementation("com.koreaaitel:verify:0.2.0")   // 010 발신을 쓸 때
 }
 ```
 
@@ -93,6 +99,6 @@ JDK 17, Android SDK Platform 37, Kotlin 2.4.21과 저장소의 Gradle 래퍼를 
 bash scripts/verify-consumer.sh
 ```
 
-`build/distributions/KoreaAITelVoice-android-maven-0.1.1.zip`에 SDK와 소스, Maven POM, Gradle 모듈 메타데이터, 체크섬과 라이선스가 생성됩니다. 검증 스크립트는 별도 임시 앱에서 이 ZIP만으로 SDK를 설치하고 컴파일과 런타임 의존성, WebRTC 네이티브 라이브러리를 확인합니다. 위 작업은 원격 저장소에 게시하지 않습니다.
+`build/distributions/KoreaAITel-android-maven-0.2.0.zip`에 SDK와 소스, Maven POM, Gradle 모듈 메타데이터, 체크섬과 라이선스가 생성됩니다. 검증 스크립트는 별도 임시 앱에서 이 ZIP만으로 SDK를 설치하고 컴파일과 런타임 의존성, WebRTC 네이티브 라이브러리를 확인합니다. 위 작업은 원격 저장소에 게시하지 않습니다.
 
 [MIT 라이선스](LICENSE) · [외부 라이브러리 고지](THIRD_PARTY_NOTICES.md)
